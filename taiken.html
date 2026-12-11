@@ -229,6 +229,8 @@ a.btn{display:block; text-align:center; text-decoration:none}
 .day.ev.avail:not(.selected) .cell{background:var(--evsoft); box-shadow:inset 0 0 0 1.5px var(--evc)}
 .evpill{display:inline-block; font-size:10px; font-weight:700; border-radius:999px; padding:2px 8px; color:#fff; margin-left:6px; vertical-align:2px; letter-spacing:.02em}
 .classcard .evn{font-size:11.5px; margin-top:3px; font-weight:600}
+/* v2.5: オープンクラスの対象（小学3年生以上） */
+.classcard .agenote{display:inline-block; font-size:10.5px; font-weight:700; color:var(--ink-2); border:1px solid currentColor; border-radius:999px; padding:1px 8px; margin-top:4px; letter-spacing:.02em}
 
 /* ---- 完了 ---- */
 .done-hero{text-align:center; padding:18px 0 6px}
@@ -396,6 +398,7 @@ a.btn{display:block; text-align:center; text-decoration:none}
       </div>
 
       <div id="formNoteBox" class="formnote" style="display:none; margin-top:14px"></div>
+      <div id="ageNoteBox" class="formnote" style="display:none; margin-top:14px"></div>
 
       <div id="dynFields">
         <div class="formskel"><div class="spinner" style="margin:0 auto"></div></div>
@@ -713,7 +716,7 @@ function renderClasses(ymd, classes){
       : `<span class="accepting">受付中</span><span class="chev">›</span>`;
     html += `<div class="classcard ${full?'isfull':''}" data-i="${i}">
         <div class="time">${tm||'—'}<small>${c.end_time?'〜'+c.end_time.replace(/^0/,''):'開始'}</small></div>
-        <div class="body"><div class="nm">${escapeHtml(c.class_name)}${evPills}</div>${meta?`<div class="meta">${escapeHtml(meta)}</div>`:''}${evNotes}</div>
+        <div class="body"><div class="nm">${escapeHtml(c.class_name)}${evPills}</div>${meta?`<div class="meta">${escapeHtml(meta)}</div>`:''}${evNotes}${c.age_note?`<div class="agenote">${escapeHtml(c.age_note)}</div>`:''}</div>
         <div class="right">${right}</div>
       </div>`;
   });
@@ -732,6 +735,14 @@ function chooseClass(c){
   document.getElementById('sumDate').textContent = `${jpDate(d)}（${WD[wdOfYmd(d)]}）`;
   const tm = c.start_time ? c.start_time + (c.end_time?'〜'+c.end_time:'') : '';
   document.getElementById('sumClass').textContent = `${c.class_name}${tm?'  '+tm:''}`;
+  // v2.5: オープンクラスは小学3年生以上
+  const ageBox = document.getElementById('ageNoteBox');
+  if (c.age_note){
+    ageBox.textContent = AGE_NOTE_TEXT;
+    ageBox.style.display = 'block';
+  } else {
+    ageBox.textContent = ''; ageBox.style.display = 'none';
+  }
   // LINE名をフリガナ補助には入れず、名前欄は空のまま（本名入力を促す）
   setStep(2);
   show('view-form');
@@ -926,6 +937,17 @@ async function submitBooking(){
     if (res.error==='full' || res.error==='already_booked'){
       // 残席/重複は選択画面に戻して最新化
       setStep(1); show('view-select'); selectDate(state.selectedDate);
+    } else if (res.error==='age_open_class'){
+      // v2.5: 入力画面のまま、案内と「年齢・学年」の欄を示す
+      const ageBox = document.getElementById('ageNoteBox');
+      ageBox.textContent = AGE_NOTE_TEXT; ageBox.style.display = 'block';
+      const wrap = document.querySelector('#dynFields .field[data-fld="age"]');
+      if (wrap){
+        wrap.classList.add('has-err');
+        const msg = wrap.querySelector('.err-msg');
+        if (msg) msg.textContent = 'このクラスは小学3年生以上が対象です';
+      }
+      ageBox.scrollIntoView({ behavior:'smooth', block:'center' });
     }
   }
 }
@@ -1141,6 +1163,8 @@ function setStep(n){
 }
 
 /* ---------- 小物 ---------- */
+// v2.5: オープンクラスの対象（クラスに age_note があるときにフォームへ出す）
+const AGE_NOTE_TEXT = 'このクラス（オープンクラス）は小学3年生以上が対象です。小学2年生以下のお子さまは、リトル・ミニキッズ・キッズクラスをお選びください。';
 function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function errMsg(code){
   return ({
@@ -1152,7 +1176,8 @@ function errMsg(code){
     missing_required:'未入力の必須項目があります。',
     no_name:'お名前を入力してください。',
     no_phone:'電話番号を入力してください。',
-    busy:'混み合っています。少し時間をおいて再度お試しください。'
+    busy:'混み合っています。少し時間をおいて再度お試しください。',
+    age_open_class:'このクラスは小学3年生以上が対象です。'
   })[code] || '予約に失敗しました。時間をおいて再度お試しください。';
 }
 
