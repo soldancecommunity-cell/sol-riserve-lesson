@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* v2.6: 「ā」のような横線つきの文字（studio Lā）は、Noto Sans JP に無く線がずれて見えるので、端末の文字で出す */
+@font-face{font-family:"SoL Macron"; src:local("Hiragino Sans W3"),local("HiraginoSans-W3"),local("Helvetica Neue"),local("Roboto"),local("Roboto Regular"),local("Roboto-Regular"),local("Arial");
+  unicode-range:U+0100-017F}
 /* ============================================================
    SoL 体験レッスン予約 — サンライズ・テーマ
    （SoL = 太陽 / 旭川 = 朝日 を象徴する日の出のアクセント）
@@ -24,7 +27,7 @@
   --shadow:0 1px 2px rgba(29,27,36,.04),0 12px 32px rgba(29,27,36,.07);
   --shadow-sm:0 1px 2px rgba(29,27,36,.05),0 4px 14px rgba(29,27,36,.05);
   --sunrise:linear-gradient(95deg,var(--sun-1),var(--sun-2) 55%,var(--sun-3));
-  --font:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+  --font:"SoL Macron","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
   --num:"Outfit","Noto Sans JP",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
