@@ -280,6 +280,107 @@ a.btn{display:block; text-align:center; text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important; transition-duration:.001ms !important}
 }
+
+/* ===================================================
+   ★ 見た目と手ざわり 2026-12（予約のしくみは変えていない）
+   色は今までの日の出の色のまま。線と影を減らし、押せる所を大きく、動きを指に合わせる。
+   =================================================== */
+:root{ --line:#ece9e0; --ink-2:#5f5d68; --ink-3:#8a8893; --accent-deep:#b83c18; --accent-soft:#ffeee5; --r:20px; --r-sm:16px; --shadow:none; --shadow-sm:none; --ease:cubic-bezier(.32,.72,0,1); }
+body{ -webkit-text-size-adjust:100%; overflow-x:clip; }
+button{ touch-action:manipulation; }
+:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+.appbar{ background:rgba(251,250,246,.8); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); border-bottom:0; padding-top:calc(12px + env(safe-area-inset-top)); }
+.brand-txt span{ font-size:11px; letter-spacing:.02em; text-transform:none; color:var(--ink-2); }
+.appbar .underline{ height:2px; }
+.toplink{ top:calc(8px + env(safe-area-inset-top)); min-height:44px; padding:0 14px; font-size:13px; font-weight:700; }
+
+.steps{ padding:12px 2px 2px; }
+.step{ opacity:.62; }
+.step.on .n{ background:var(--accent); color:#240c00; box-shadow:none; }
+.card{ border:0; padding:18px 16px; margin-top:12px; }
+.eyebrow{ font-size:12px; letter-spacing:.02em; text-transform:none; }
+.h-lead{ font-size:24px; line-height:1.25; letter-spacing:-.015em; font-weight:700; margin:2px 0 4px; }
+
+/* カレンダー */
+.calhead .ym{ font-size:21px; letter-spacing:-.01em; }
+.navbtn{ width:44px; height:44px; border:0; border-radius:50%; background:var(--surface-2); font-size:22px; line-height:1; transition:transform .28s var(--ease), background-color .2s; }
+.calhead{ margin-bottom:8px; }
+.grid{ gap:4px; touch-action:pan-y; }
+.day{ aspect-ratio:auto; height:48px; }
+.day .cell{ border-radius:15px; transition:transform .28s var(--ease), background-color .2s; }
+.day .num{ font-size:17px; }
+.day.muted .num{ opacity:.7; }
+.day.full .tag{ font-size:10px; bottom:2px; }
+.day.full .num{ transform:translateY(-4px); }
+.day.avail:active .cell{ transform:scale(.9); transition-duration:.06s; }
+.day.selected .cell{ background:var(--accent); box-shadow:none; transform:none; }
+.day.selected .num{ color:#240c00; }
+.day.selected .dot{ background:#240c00; }
+.day:focus-visible{ outline-offset:0; border-radius:15px; }
+.legend{ font-size:12.5px; }
+
+/* クラス：押せる行 */
+.dayhead .d{ font-size:20px; letter-spacing:-.01em; }
+.classcard{ border:0; background:var(--surface-2); padding:14px; min-height:68px; transition:transform .28s var(--ease), background-color .2s; }
+.classcard:not(.isfull):active{ transform:scale(.975); background:var(--accent-soft); box-shadow:none; transition-duration:.06s; }
+.classcard .time{ font-size:16px; color:var(--ink); }
+.classcard .time small{ font-size:11px; color:var(--ink-2); }
+.classcard .nm{ font-size:16px; }
+.classcard .meta{ font-size:13px; white-space:normal; }
+.accepting{ font-size:12px; background:none; color:#14733f; padding:0; }
+.fullbadge{ font-size:12px; color:#b3372b; }
+.evbanner{ border-radius:18px; box-shadow:none; transition:transform .28s var(--ease); }
+
+/* 入力 */
+.backbtn{ min-height:44px; font-size:15px; font-weight:600; color:var(--accent-deep); padding:0 8px 0 2px; }
+.summary{ border:0; }
+.field label{ font-size:14px; font-weight:700; }
+.field label .req, .field label .opt, .hint, .field .err-msg{ font-size:12.5px; }
+.field input:not([type=radio]):not([type=checkbox]), .field textarea, .field select{ font-size:16px; border-radius:14px; border:1.5px solid transparent; background-color:var(--surface-2); min-height:52px; }
+.field input:not([type=radio]):not([type=checkbox]):focus, .field textarea:focus, .field select:focus{ background-color:#fff; border-color:var(--accent); }
+.field.has-err input:not([type=radio]):not([type=checkbox]), .field.has-err textarea, .field.has-err select{ border-color:var(--danger); }
+.optitem{ min-height:52px; border:1.5px solid transparent; background:var(--surface-2); border-radius:14px; font-size:15.5px; }
+.formnote{ font-size:13.5px; border-radius:14px; }
+
+/* ボタン */
+.btn{ border-radius:16px; min-height:54px; padding:14px 12px; letter-spacing:0; transition:transform .28s var(--ease), opacity .2s; }
+.btn:active, .navbtn:not(:disabled):active, .evbanner:active{ transform:scale(.965); transition-duration:.06s; }
+.btn-primary{ background:var(--accent); color:#240c00; box-shadow:none; }
+.btn-ghost{ border:0; background:var(--surface-2); }
+.btn-mini .spinner{ border-color:rgba(36,12,0,.25); border-top-color:#240c00; }
+.friend-skip{ font-size:14px; min-height:44px; }
+.friend-skip small{ font-size:12px; color:var(--ink-2); }
+.cancel-link{ min-height:44px; font-size:13px; padding:0 4px; }
+.bk{ border:0; background:var(--surface-2); }
+.st{ font-size:12px; }
+.st.pending{ color:#8a5200; } .st.confirmed{ color:#14733f; } .st.cancelled{ color:var(--ink-2); }
+.done-hero h2{ font-size:26px; letter-spacing:-.02em; line-height:1.25; }
+.done-hero p{ font-size:14.5px; }
+.sub{ font-size:14px; }
+
+/* 下から出る窓 */
+.sheet{ border-radius:26px 26px 0 0; padding-bottom:calc(20px + env(safe-area-inset-bottom)); max-height:92vh; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; }
+.sheet h3{ font-size:21px; line-height:1.3; letter-spacing:-.01em; }
+html.ui2 .sheet-mask{ display:flex; visibility:hidden; background:none; animation:none; }
+html.ui2 .sheet-mask.showing{ visibility:visible; }
+html.ui2 .sheet-mask::before{ content:""; position:absolute; inset:0; background:rgba(29,27,36,.5); opacity:var(--dim,0); pointer-events:none; }
+html.ui2 .sheet{ position:relative; animation:none; transform:translateY(105%); padding-bottom:calc(80px + env(safe-area-inset-bottom)); margin-bottom:-60px; }
+html.ui2 .sheet.fits{ touch-action:none; }
+.sheet .grip{ position:relative; width:38px; height:5px; background:#8a8893; opacity:.5; touch-action:none; }
+.sheet .grip::after{ content:""; position:absolute; inset:-14px -150px; }
+
+/* 画面の移り方 */
+html.ui2 .view{ animation:none; }
+html.ui2 #view-form, html.ui2 #view-bookings{ touch-action:pan-y; }
+
+@media (prefers-reduced-motion:reduce){ .btn:active, .classcard:not(.isfull):active, .navbtn:not(:disabled):active, .evbanner:active{ transform:none; opacity:.7; } }
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more){ .appbar{ background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none; } }
+
+/* 前からあった見た目のずれ：えらぶ丸と字の高さ・お知らせが窓のボタンに重なる */
+.field .optitem input[type=radio], .field .optitem input[type=checkbox]{ -webkit-appearance:auto; appearance:auto; width:20px; height:20px; min-height:0; margin:0; padding:0; border:0; background:none; box-shadow:none; }
+.field .optitem{ display:flex; align-items:center; gap:11px; }
+.field .optitem > *{ margin-top:0; margin-bottom:0; line-height:1.4; }
+body:has(.sheet-mask.open) .toast{ top:calc(16px + env(safe-area-inset-top)); bottom:auto; }
 </style>
 </head>
 <body>
@@ -1190,6 +1291,157 @@ function errMsg(code){
 }
 
 boot();
+</script>
+<script>
+/* ==========================================================
+ *  ★ 見た目と手ざわり 2026-12（予約のしくみは変えていない）
+ *  ・元のボタンを代わりに押すだけ。送る中身・止める決まりは、すべて元のまま。
+ *  ・ここで何か失敗しても、元の動き（窓が出る・閉じる）に戻るだけで、予約はできる。
+ *  ========================================================== */
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); }, root = document.documentElement;
+  var mq = window.matchMedia ? matchMedia("(prefers-reduced-motion:reduce)") : { matches:false };
+  function spring(draw, x){
+    var v = 0, to = x, raf = 0, last = 0, k = 0, c = 0, done = null;
+    function fin(){ raf = 0; x = to; v = 0; draw(x); var f = done; done = null; if (f) f(); }
+    function tick(now){
+      var d = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now;
+      for (; d > 0; d -= .004){ var s = Math.min(.004, d); v += (-k * (x - to) - c * v) * s; x += v * s; }
+      if (Math.abs(x - to) < .4 && Math.abs(v) < 12) return fin();
+      draw(x); raf = requestAnimationFrame(tick);
+    }
+    var o = {
+      get x(){ return x; }, get to_(){ return to; },
+      stop: function(){ cancelAnimationFrame(raf); raf = 0; v = 0; done = null; },
+      set: function(n){ o.stop(); x = to = n; draw(x); },
+      to: function(n, p){ p = p || {}; to = n; done = p.then || null; if (p.vel != null) v = p.vel;
+        if (mq.matches){ cancelAnimationFrame(raf); return fin(); }
+        var r = p.r || .36, z = p.z || 1; k = Math.pow(2 * Math.PI / r, 2); c = 4 * Math.PI * z / r;
+        if (!raf){ last = performance.now(); raf = requestAnimationFrame(tick); } }
+    };
+    return o;
+  }
+  function project(v){ return v / 1000 * .994 / .006; }
+  function rubber(o, s){ return o * s * .55 / (s + .55 * Math.abs(o)); }
+  /* 10px 動いて向きが決まるまでは、ただの「押す」のまま */
+  function drag(el, axis, h){
+    var p = null;
+    el.addEventListener("pointerdown", function(e){ if (e.button || p || !e.isPrimary || !h.can(e)) return; p = { id:e.pointerId, x:e.clientX, y:e.clientY, on:0, q:[] }; });
+    el.addEventListener("pointermove", function(e){
+      if (!p || e.pointerId !== p.id) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y, a = axis === "x" ? dx : dy, b = axis === "x" ? dy : dx;
+      if (!p.on){
+        if (Math.abs(b) > 10 && Math.abs(b) >= Math.abs(a)){ p = null; return; }
+        if (Math.abs(a) < 10) return;
+        p.on = a > 0 ? 10 : -10; try{ getSelection().removeAllRanges(); el.setPointerCapture(e.pointerId); }catch(_){}
+        h.down();
+      }
+      p.q.push([e.timeStamp, a]); p.q = p.q.filter(function(n){ return e.timeStamp - n[0] < 90; });
+      h.move(a - p.on);
+    });
+    function end(e){
+      if (!p || e.pointerId !== p.id) return;
+      var s = p; p = null; if (!s.on) return;
+      function eat(c){ if (!c.isTrusted) return; c.stopPropagation(); c.preventDefault(); }   // 代わりに押した分は通す
+      el.addEventListener("click", eat, { capture:true, once:true }); setTimeout(function(){ el.removeEventListener("click", eat, true); }, 60);
+      var f = s.q[0], l = s.q[s.q.length - 1], v = f && l[0] > f[0] && e.timeStamp - l[0] < 60 ? (l[1] - f[1]) / (l[0] - f[0]) * 1000 : 0;
+      h.up(e.type === "pointercancel" ? 0 : v, e.type === "pointercancel");
+    }
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+    el.addEventListener("dragstart", function(e){ if (p) e.preventDefault(); });
+  }
+
+  /* 下から出る窓：元の「open」の付け外しを見て、ばねで出し入れする。つかんで下げると、元の閉じ方で閉じる */
+  function sheet(id, close){
+    var mask = $(id), el = mask.querySelector(".sheet"), from = 0, H = function(){ return Math.max(200, el.offsetHeight - 60); };
+    var open = function(){ return mask.classList.contains("open"); }, vel = null;
+    var s = spring(function(y){ el.style.transform = "translateY(" + y + "px)"; mask.style.setProperty("--dim", Math.max(0, Math.min(1, 1 - y / H()))); }, H() + 70);
+    function sync(){
+      el.inert = !open();
+      if (open()){ if (!mask.classList.contains("showing")){ mask.classList.add("showing"); el.scrollTop = 0; s.set(H() + 70); } fit(); s.to(0); }
+      else { var v = vel; vel = null; s.to(H() + 70, { r:.3, vel:v, then:function(){ mask.classList.remove("showing"); } }); }
+    }
+    function fits(){ return el.scrollHeight <= el.clientHeight + 1; }
+    function fit(){ el.classList.toggle("fits", fits()); }
+    drag(el, "y", {
+      can: function(e){ fit(); return open() && (fits() || !!e.target.closest(".grip")); },
+      down: function(){ from = s.x; s.stop(); },
+      move: function(d){ var y = from + d; s.set(y < 0 ? rubber(y, H()) : y); },
+      up: function(v, c){ if (!open()) return sync(); if (!c && s.x + project(v) > H() * .45){ vel = v; close(); if (open()){ vel = null; s.to(0, { vel:v }); } } else s.to(0, { vel:v, z:v ? .85 : 1 }); }
+    });
+    new MutationObserver(function(){ if (el.inert === open()) sync(); }).observe(mask, { attributes:true, attributeFilter:["class"] });
+    el.inert = !open(); mask.classList.toggle("showing", open());
+    return { ready:function(){ s.set(open() ? 0 : H() + 70); } };
+  }
+
+  /* 画面の移り方：先へは右から、戻る時は左から。入力・予約一覧は、右へ払っても戻れる */
+  var ORDER = { "view-loading":0, "view-closed":0, "view-select":1, "view-form":2, "view-bookings":2, "view-done":3 };
+  function stage(){
+    var views = Array.prototype.slice.call(document.querySelectorAll(".view")), now = document.querySelector(".view.active"), s = null, el = null, quiet = 0;
+    function draw(x){ if (!el) return; el.style.transform = x ? "translateX(" + x + "px)" : ""; el.style.opacity = x ? String(Math.max(0, 1 - Math.abs(x) / 260)) : ""; }
+    s = spring(draw, 0);
+    function sync(){
+      var next = document.querySelector(".view.active"); if (!next || next === now) return;
+      var a = ORDER[now && now.id] || 0, b = ORDER[next.id] || 0; s.stop(); if (el){ el.style.transform = ""; el.style.opacity = ""; }
+      now = el = next;
+      s.set(!a ? 0 : (b < a ? -90 : 90)); if (a) s.to(0); quiet = 0;
+    }
+    views.forEach(function(v){ new MutationObserver(sync).observe(v, { attributes:true, attributeFilter:["class"] }); });
+    [["view-form", "formBack"], ["view-bookings", "bkBack"]].forEach(function(p){
+      var v = $(p[0]), from = 0;
+      drag(v, "x", {
+        can: function(e){ return !quiet && e.clientX > 24 && !e.target.closest("input,select,textarea"); },   // 左の端は、iPhone・LINE の「戻る」に任せる
+        down: function(){ el = v; from = s.x; s.stop(); },
+        move: function(d){ var x = from + d; s.set(x < 0 ? rubber(x, 360) * .4 : x); },
+        up: function(v2, c){ if (!c && s.x > 0 && s.x + project(v2) > innerWidth * .45){ quiet = 1; s.to(260, { vel:v2, r:.24, then:function(){ quiet = 0; $(p[1]).click(); } }); } else s.to(0, { vel:v2 }); }
+      });
+    });
+  }
+
+  /* カレンダー：左右に払うと月が変わる。行けない側は、やわらかく止まる。日付はキーボード・読み上げでも選べる */
+  function calendar(){
+    var g = $("calGrid"), prev = $("prevM"), next = $("nextM"), from = 0, enter = 0;
+    var s = spring(function(x){ g.style.transform = x ? "translateX(" + x + "px)" : ""; g.style.opacity = x ? String(Math.max(0, 1 - Math.abs(x) / 300)) : ""; }, 0);
+    [[prev, -1], [next, 1]].forEach(function(p){ p[0].addEventListener("click", function(){ enter = p[1]; s.set(0); }); });
+    drag(g, "x", {
+      can: function(){ return !!g.querySelector(".day"); },
+      down: function(){ from = s.x; s.stop(); },
+      move: function(d){ var x = from + d; s.set((x > 0 && prev.disabled) || (x < 0 && next.disabled) ? rubber(x, 340) * .6 : x); },
+      up: function(v, c){
+        var end = s.x + project(v), dir = c ? 0 : (end > 120 && !prev.disabled ? -1 : (end < -120 && !next.disabled ? 1 : 0));
+        if (!dir) return s.to(0, { vel:v });
+        s.to(-dir * 300, { vel:v, r:.24, then:function(){ (dir < 0 ? prev : next).click(); } });
+      }
+    });
+    var had = false;
+    new MutationObserver(function(){
+      var days = g.querySelectorAll(".day[data-ymd]");
+      if (!days.length){ had = false; return; }
+      var last = days[days.length - 1], full = Number(last.dataset.ymd.slice(8)) >= 28;
+      if (had || !full) return;
+      had = true;
+      Array.prototype.forEach.call(days, function(d){
+        var m = Number(d.dataset.ymd.slice(5, 7)) + "月" + Number(d.dataset.ymd.slice(8)) + "日";
+        if (d.classList.contains("avail")){ d.setAttribute("role", "button"); d.tabIndex = 0; d.setAttribute("aria-label", m + " 予約できます"); }
+        else if (d.classList.contains("full")) d.setAttribute("aria-label", m + " 満席");
+      });
+      if (enter){ s.set(enter * 70); s.to(0); enter = 0; }
+    }).observe(g, { childList:true });
+    g.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("avail")){ e.preventDefault(); e.target.click(); } });
+    new MutationObserver(function(){ Array.prototype.forEach.call($("classArea").querySelectorAll(".classcard:not(.isfull):not([role])"), function(c){ c.setAttribute("role", "button"); c.tabIndex = 0; }); }).observe($("classArea"), { childList:true });
+    $("classArea").addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("classcard")){ e.preventDefault(); e.target.click(); } });
+  }
+
+  try{
+    ["confirmSheet", "friendSheet", "calGrid", "classArea", "prevM", "nextM", "formBack", "bkBack"].forEach(function(id){ if (!$(id)) throw new Error("ui2: " + id); });
+    var a = sheet("confirmSheet", function(){ $("confirmCancel").click(); });
+    var b = sheet("friendSheet", function(){ $("friendSheet").click(); });
+    stage(); calendar();
+    root.classList.add("ui2"); a.ready(); b.ready();
+    document.addEventListener("touchstart", function(){}, { passive:true });   // iPhone で「押した瞬間」の色を出す
+  }catch(e){ root.classList.remove("ui2"); }
+})();
 </script>
 </body>
 </html>
