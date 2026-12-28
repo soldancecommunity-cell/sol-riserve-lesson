@@ -741,7 +741,7 @@ function chooseClass(c){
   // v2.5: オープンクラスは小学3年生以上
   const ageBox = document.getElementById('ageNoteBox');
   if (c.age_note){
-    ageBox.textContent = AGE_NOTE_TEXT;
+    ageBox.textContent = ageNoteText(c.age_note);
     ageBox.style.display = 'block';
   } else {
     ageBox.textContent = ''; ageBox.style.display = 'none';
@@ -1168,6 +1168,8 @@ function setStep(n){
 /* ---------- 小物 ---------- */
 // v2.5: オープンクラスの対象（クラスに age_note があるときにフォームへ出す）
 const AGE_NOTE_TEXT = 'このクラス（オープンクラス）は小学3年生以上が対象です。小学2年生以下のお子さまは、リトル・ミニキッズ・キッズクラスをお選びください。';
+// v2.7: オープンクラスのほか（SoL youth など）は、クラスごとの対象をそのまま出す
+function ageNoteText(note){ return note === '小学3年生以上' ? AGE_NOTE_TEXT : 'このクラスの対象と体験料：' + note; }
 function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function errMsg(code){
   return ({
