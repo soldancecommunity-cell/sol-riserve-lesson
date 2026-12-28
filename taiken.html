@@ -137,7 +137,7 @@ body{
 .classcard .body{flex:1; min-width:0}
 .classcard .nm{font-weight:700; font-size:15px; letter-spacing:.01em}
 .classcard .meta{font-size:12px; color:var(--ink-2); margin-top:1px;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  word-break:keep-all; overflow-wrap:anywhere}   /* v2.8: 長い会場の名前を「…」で切らず、次の行に出す */
 .classcard .right{flex:none; text-align:right}
 .seat{font-size:11px; color:var(--ink-2); font-family:var(--num); font-weight:600}
 .seat b{color:var(--ok); font-size:15px}
@@ -233,7 +233,7 @@ a.btn{display:block; text-align:center; text-decoration:none}
 .evpill{display:inline-block; font-size:10px; font-weight:700; border-radius:999px; padding:2px 8px; color:#fff; margin-left:6px; vertical-align:2px; letter-spacing:.02em}
 .classcard .evn{font-size:11.5px; margin-top:3px; font-weight:600}
 /* v2.5: オープンクラスの対象（小学3年生以上） */
-.classcard .agenote{display:inline-block; font-size:10.5px; font-weight:700; color:var(--ink-2); border:1px solid currentColor; border-radius:999px; padding:1px 8px; margin-top:4px; letter-spacing:.02em}
+.classcard .agenote{display:inline-block; font-size:10.5px; font-weight:700; color:var(--ink-2); border:1px solid currentColor; border-radius:10px; padding:1px 8px; margin-top:4px; letter-spacing:.02em}
 
 /* ---- 完了 ---- */
 .done-hero{text-align:center; padding:18px 0 6px}
@@ -1168,8 +1168,11 @@ function setStep(n){
 /* ---------- 小物 ---------- */
 // v2.5: オープンクラスの対象（クラスに age_note があるときにフォームへ出す）
 const AGE_NOTE_TEXT = 'このクラス（オープンクラス）は小学3年生以上が対象です。小学2年生以下のお子さまは、リトル・ミニキッズ・キッズクラスをお選びください。';
-// v2.7: オープンクラスのほか（SoL youth など）は、クラスごとの対象をそのまま出す
-function ageNoteText(note){ return note === '小学3年生以上' ? AGE_NOTE_TEXT : 'このクラスの対象と体験料：' + note; }
+// v2.7: オープンクラスのほか（SoL youth など）は、クラスごとの対象をそのまま出す　v2.8: 体験料だけのクラス（リトル・キッズなど）も
+function ageNoteText(note){
+  if (note === '小学3年生以上') return AGE_NOTE_TEXT;
+  return note.indexOf('体験 ') === 0 ? 'このクラスの体験料：' + note.slice(3) : 'このクラスの対象と体験料：' + note;
+}
 function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function errMsg(code){
   return ({
